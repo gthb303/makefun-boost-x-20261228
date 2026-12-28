@@ -31,3 +31,24 @@ copyFileSync(inputFile, outputFile);
 console.log(`delivered ${posts.length} entered post(s) to ${outputFile}`);
 console.log('monday edition: four hourly quote posts');
 console.log('round 12 starts, play codes rechecked before each post');
+
+// A small morning report so the run log shows what was entered,
+// in the order the posts went up, without opening POSTS.json.
+const seen = new Set<string>();
+for (const [index, post] of posts.entries()) {
+  const url = post as string;
+  if (seen.has(url)) {
+    console.error(`duplicate post at position ${index + 1}: ${url}`);
+    process.exit(1);
+  }
+  seen.add(url);
+  const id = url.split('/status/')[1] ?? 'unknown';
+  console.log(`entry ${index + 1} of ${posts.length}: status ${id}`);
+}
+const remaining = 4 - posts.length;
+if (remaining > 0) {
+  console.log(`${remaining} slot(s) still open for later hourly posts`);
+} else {
+  console.log('all four slots filled for this edition');
+}
+console.log('likes stay on the quoted pool posts until results are out');
